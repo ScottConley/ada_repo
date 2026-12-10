@@ -14,19 +14,23 @@ FILE_PATH = "pokemon.csv"
 
 def q1(pokemon_list):
 
+    print("<-----Question 1----->\n")
+
     count = 0
 
     for pokemon in pokemon_list:
         if pokemon.Type1 == "Grass" or pokemon.Type2 == "Grass":
             count += 1
 
-    print(f'\nThere are {count} grass pokemon.\n')
+    print(f'There are {count} grass pokemon.\n')
 
 
 # 2. What type has the most Pokemon?
 
 
 def q2(pokemon_list):
+    
+    print("<-----Question 2----->\n")
 
     p_type_counts = {}
 
@@ -43,6 +47,8 @@ def q2(pokemon_list):
 
 
 def q3(pokemon_list):
+
+    print("<-----Question 3----->\n")
     
     def_by_type = {}
 
@@ -77,6 +83,10 @@ def q3(pokemon_list):
 # type hitpoint average?
 
 def q4(pokemon_list):
+
+
+    print("<-----Question 4----->\n")
+
 
     sp_atk_by_type = {}
     sp_atk_avg_by_type = {} 
@@ -136,13 +146,15 @@ def q4(pokemon_list):
 
     q4_ans = ((sp_atk_avg_by_type["Dark"] + speed_avg_by_type["Ice"]) /  hp_avg_by_type["Normal"]
 )
-    print(f"Dark sp_atk avg + Ice spd avg / Normal hp avg is: {q4_ans}")
+    print(f"Dark sp_atk avg + Ice spd avg / Normal hp avg is: {q4_ans}\n")
 
 
 # 5. What is the pokemon type with the lowest avg sp defense?
 
 
 def q5(pokemon_list):
+
+    print("<-----Question 5----->\n")
 
     sp_def_by_type = {}
     sp_def_avg_by_type = {} 
@@ -171,11 +183,14 @@ def q5(pokemon_list):
             lowest_type = p_type
 
 
-    print(f"The lowest avg Sp. Defense is {lowest_type}: with {lowest_avg}")
+    print(f"The lowest avg Sp. Defense is {lowest_type}: with {lowest_avg}\n")
 
 
 # 6. What is the most common Pokemon type?
 def q6(pokemon_list):
+
+    print("<-----Question 6----->\n")
+
     p_type_counts = {}
 
     for pokemon in pokemon_list:
@@ -188,7 +203,11 @@ def q6(pokemon_list):
 
 
 # 7. What's the tankiest pokemon?
+
+
 def q7(pokemon_list):
+
+    print("<-----Question 7----->\n")
 
     q_hp = np.quantile([pokemon.HP for pokemon in pokemon_list], 0.90)
     q_def = np.quantile([pokemon.Defense for pokemon in pokemon_list], 0.90)
@@ -209,6 +228,95 @@ def q7(pokemon_list):
             if score == highest:
                 print(f"{name} has a total defensive score of {score} and is quite tanky!")
 
+    print()
+
+
+# 8. What is the pokemon with the highest defense stat from each generation
+
+
+def q8(pokemon_list):
+
+    print("<-----Question 8----->\n")
+
+
+    highest_def_by_gen = {}
+
+    for pokemon in pokemon_list:
+        gen = pokemon.Gen
+
+        if gen not in highest_def_by_gen or pokemon.Defense > highest_def_by_gen[gen].Defense:
+            highest_def_by_gen[gen] = pokemon
+
+    result = {}
+
+    for gen, max_def in highest_def_by_gen.items():
+        result[gen] = {
+            "Name": max_def.Name,
+            "Defense": max_def.Defense
+        }
+
+
+    for gen, pokemon in sorted(result.items()):
+        print(f"Gen {gen} top def: {pokemon['Name']} at {pokemon['Defense']}")
+
+
+# 9. What type has the greatest number of stats that are closest to
+# the mean for each stat?
+
+
+def q9(pokemon_list):
+
+
+    print("<-----Question 9----->\n")
+
+
+    stats = ["HP", "Attack", "Defense", "Sp_Attack", "Sp_Defense", "Speed"]
+    means = {}
+
+    
+    for stat in stats:
+        total = 0 
+        for pokemon in pokemon_list:
+            total += getattr(pokemon, stat)
+        means[stat] = total / len(pokemon_list)
+
+
+    tally_per_type = {}
+
+
+    for stat in stats:
+        stat_mean = means[stat]
+        min_dist = min(abs(getattr(pokemon, stat) - stat_mean) for pokemon in pokemon_list)        
+
+
+        for pokemon in pokemon_list:
+            if abs(getattr(pokemon, stat) - stat_mean) == min_dist:
+                for p_type in set((pokemon.Type1, pokemon.Type2)):
+                    if p_type != "":
+                        tally_per_type[p_type] = tally_per_type.get(p_type, 0) + 1
+
+
+    top_stat = max(tally_per_type, key = tally_per_type.get)
+
+
+    print(f"The most average type is...\n{top_stat}")
+
+
+    water_row = [
+        pokemon for pokemon in pokemon_list
+        if top_stat in (pokemon.Type1, pokemon.Type2) 
+    ]
+
+
+    print(F"Averages for {top_stat} ({len(water_row)} pokemon):")
+
+    for stat in stats:
+        total = 0
+        for item in water_row:
+            total += getattr(item, stat)
+
+        type_avg = total / len(water_row)
+        print(f" {stat}: {type_avg:.1f} (Overall mean: {means[stat]:.1f})")
 
 def main():
     with open(FILE_PATH, "r", newline = "\n") as f:
@@ -226,6 +334,8 @@ def main():
         q5(pokemon_list)
         q6(pokemon_list)
         q7(pokemon_list)
+        q8(pokemon_list)
+        q9(pokemon_list)
 
 if __name__ == "__main__":
     main()
