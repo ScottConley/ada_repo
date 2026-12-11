@@ -35,4 +35,4 @@ tmp/
 temp/
 
 # Personal work
-pc*.py
+pc*/pc/
