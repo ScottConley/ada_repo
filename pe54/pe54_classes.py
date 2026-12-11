@@ -1,9 +1,10 @@
 '''Project Euler 54 Classes'''
 
 
-class Card(card):
+class Card:
 
     value_map = {
+        "T": 10,
         "J": 11,
         "Q": 12,
         "K": 13,
@@ -14,10 +15,16 @@ class Card(card):
         "C": ♣,
         "D": ♦,
         "H": ♥,
-        "S": ♠
+        "S": ♠ 
     }
 
-    def __init__(self, value, suit)
+    def __init__(self, value, suit):
+        self.value = value
+        self.suit = suit,
+
+    def value_map(self.value):
+        if not isdigit(self.value):
+            self.value = value_map[self.value]
 
 
 class Hand()
