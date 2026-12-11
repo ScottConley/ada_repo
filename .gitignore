@@ -34,3 +34,5 @@ desktop.ini
 tmp/
 temp/
 
+# Personal work
+pc*.py
