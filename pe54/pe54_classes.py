@@ -2,7 +2,6 @@
 
 
 class Card:
-
     value_map = {
         "T": 10,
         "J": 11,
@@ -11,20 +10,27 @@ class Card:
         "A": 14
     }
 
-    suit_map = {
-        "C": ♣,
-        "D": ♦,
-        "H": ♥,
-        "S": ♠ 
-    }
+    def __init__(self, card):
+        card_value = card[0]
+        if card_value.isdigit():
+            self.value = int(card_value)
+        else:
+            self.value = self.value_map[card_value]
 
-    def __init__(self, value, suit):
-        self.value = value
-        self.suit = suit,
-
-    def value_map(self.value):
-        if not isdigit(self.value):
-            self.value = value_map[self.value]
+        self.suit = card[1]
 
 
-class Hand()
+    def __str__(self):
+        return f"{self.value}{self.suit}"
+
+
+class Hand:
+    def __init__(self, cards, player_name = "Player"):
+        self.cards = [Card(card) for card in cards] 
+        self.player_name = player_name # Default to Player
+
+
+    def list_cards(self):
+        # Demonstrate that cards is a list!
+        for i, card in enumerate(self.cards, 1):
+            print(f"{self.player_name} card {i}: {card}")
