@@ -1,0 +1,21 @@
+Collection metadata:
+    date           - String, YYYYMMDDZHH:MM:SS.mmm
+    coords         - String, comma separated lat/lon pair
+    peak_ir        - Integer, 0 - 255
+    tot_duration   - Integer, length of collection in milliseconds
+    snr            - Float, average ratio of collection signal to background noise
+    asset          - String, human-readable designator of the collection asset
+    requirement    - String, comma separated list of requirement designators
+    suppress_algo  - String, name of algorithm selected by the system to suppress background noise
+    smooth_algo    - String, name of algorithm selected by the system to smooth outlier peaks
+    raw_loc        - String, network location of raw data
+
+Requirement metadata:
+    requirement     - String, representation of the requirement in a pseudo-human-readable format
+    origin          - String, human-readable representation of the entity that originated the requirement
+    target          - String, comma separated list of human-readable representations of targets of interest for the requirement
+    classification  - String, security classification rating of the requirement
+    start_date      - String, DD-MMM-YYYY
+    end_date        - String, DD-MMM-YYYY
+    active          - String, True or False depicting whether the requirement is active or inactive
+    pri             - Integer, 100 - 999

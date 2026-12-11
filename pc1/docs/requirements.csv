@@ -1,0 +1,9 @@
+requirement;origin;target;classification;start_date;end_date;active;priority
+NSA-1;NSA/NA;SAM;Secret;14-May-2017;17-Jun-2019;True;369
+CENTCOM-1;CENTCOM/LX;MRBM;Secret//SI//NF;12-Aug-2020;03-Jun-2030;False;534
+NGA-1;NGA/TJ;Operations,NUDET,ICBM;Top Secret//SI//REL TO USA, FVEY;29-Apr-2015;01-Aug-2025;False;839
+PACOM-1;PACOM/TT;MRBM,MRBM,SAM;Top Secret//SI/TK//NF;26-Oct-2019;28-Nov-2028;False;350
+NGA-2;NGA/VAQ;NUDET;Secret//SI/TK//NF;09-Apr-2023;22-May-2031;True;100
+EUCOM-1;EUCOM/LC;Operations,SAM;Secret//SI/TK//REL TO USA, FVEY;08-Jan-2017;03-Sep-2023;False;468
+PACOM-2;PACOM/UAE;Operations;Secret//SI/TK;18-Jul-2013;24-Jan-2023;True;687
+NRO-1;NRO/XY;Pattern of Life,Pattern of Life,MLRS;Secret//SI//REL TO USA, FVEY;22-May-2022;13-Nov-2027;True;142

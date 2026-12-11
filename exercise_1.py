@@ -1,5 +1,4 @@
-'''Exercise 1'''
-
+"""Exercise 1"""
 
 import csv
 import numpy as np
@@ -14,21 +13,19 @@ FILE_PATH = "pokemon.csv"
 
 def q1(pokemon_list):
 
-
     count = 0
 
     for pokemon in pokemon_list:
         if pokemon.Type1 == "Grass" or pokemon.Type2 == "Grass":
             count += 1
 
-    print(f'There are {count} grass pokemon.')
+    print(f"There are {count} grass pokemon.")
 
 
 # 2. What type has the most Pokemon?
 
 
 def q2(pokemon_list):
-
 
     p_type_counts = {}
 
@@ -46,7 +43,6 @@ def q2(pokemon_list):
 
 def q3(pokemon_list):
 
-
     def_by_type = {}
 
     for pokemon in pokemon_list:
@@ -56,7 +52,6 @@ def q3(pokemon_list):
                     def_by_type[p_type] = []
 
                 def_by_type[p_type].append(pokemon.Defense)
-
 
     highest_avg = 0
     best_type = ""
@@ -79,11 +74,11 @@ def q3(pokemon_list):
 # and the Ice type speed average, divided by the Normal
 # type hitpoint average?
 
+
 def q4(pokemon_list):
 
-
     sp_atk_by_type = {}
-    sp_atk_avg_by_type = {} 
+    sp_atk_avg_by_type = {}
 
     for pokemon in pokemon_list:
         for p_type in set((pokemon.Type1, pokemon.Type2)):
@@ -93,16 +88,13 @@ def q4(pokemon_list):
 
                 sp_atk_by_type[p_type].append(pokemon.Sp_Attack)
 
-
     for p_type in sp_atk_by_type:
         sp_atk_list = sp_atk_by_type[p_type]
         average = sum(sp_atk_list) / len(sp_atk_list)
         sp_atk_avg_by_type[p_type] = average
 
-
     speed_by_type = {}
-    speed_avg_by_type = {} 
-
+    speed_avg_by_type = {}
 
     for pokemon in pokemon_list:
         for p_type in set((pokemon.Type1, pokemon.Type2)):
@@ -112,16 +104,13 @@ def q4(pokemon_list):
 
                 speed_by_type[p_type].append(pokemon.Speed)
 
-
     for p_type in speed_by_type:
         speed_list = speed_by_type[p_type]
         average = sum(speed_list) / len(speed_list)
         speed_avg_by_type[p_type] = average
 
-
     hp_by_type = {}
     hp_avg_by_type = {}
-
 
     for pokemon in pokemon_list:
         for p_type in set((pokemon.Type1, pokemon.Type2)):
@@ -131,42 +120,31 @@ def q4(pokemon_list):
 
                 hp_by_type[p_type].append(pokemon.HP)
 
-
     for p_type in hp_by_type:
         hp_list = hp_by_type[p_type]
         average = sum(hp_list) / len(hp_list)
         hp_avg_by_type[p_type] = average
 
-
-    q4_ans = ((sp_atk_avg_by_type["Dark"] + speed_avg_by_type["Ice"]) /  hp_avg_by_type["Normal"]
-              )
+    q4_ans = (sp_atk_avg_by_type["Dark"] + speed_avg_by_type["Ice"]) / hp_avg_by_type[
+        "Normal"
+    ]
     print(f"Dark sp_atk avg + Ice spd avg / Normal hp avg is: {q4_ans:.1f}")
 
 
 # 5. What is the pokemon type with the lowest avg sp defense?
-
-
 def q5(pokemon_list):
-
-
     sp_def_by_type = {}
-    sp_def_avg_by_type = {} 
-
+    sp_def_avg_by_type = {}
     for pokemon in pokemon_list:
         for p_type in set((pokemon.Type1, pokemon.Type2)):
             if p_type != "":
                 if p_type not in sp_def_by_type:
                     sp_def_by_type[p_type] = []
-
                 sp_def_by_type[p_type].append(pokemon.Sp_Defense)
-
-
     for p_type in sp_def_by_type:
         sp_def_list = sp_def_by_type[p_type]
         average = sum(sp_def_list) / len(sp_def_list)
         sp_def_avg_by_type[p_type] = average
-
-
     lowest_type = ""
     lowest_avg = 999
 
@@ -175,7 +153,6 @@ def q5(pokemon_list):
             lowest_avg = sp_def_avg_by_type[p_type]
             lowest_type = p_type
 
-
     print(f"The lowest avg Sp. Defense is {lowest_type}: with {lowest_avg:.1f}")
 
 
@@ -183,7 +160,6 @@ def q5(pokemon_list):
 
 
 def q6(pokemon_list):
-
 
     p_type_counts = {}
 
@@ -201,7 +177,6 @@ def q6(pokemon_list):
 
 def q7(pokemon_list):
 
-
     q_hp = np.quantile([pokemon.HP for pokemon in pokemon_list], 0.90)
     q_def = np.quantile([pokemon.Defense for pokemon in pokemon_list], 0.90)
     q_spdef = np.quantile([pokemon.Sp_Defense for pokemon in pokemon_list], 0.90)
@@ -209,17 +184,25 @@ def q7(pokemon_list):
     def_dict = {}
 
     for pokemon in pokemon_list:
-        if pokemon.HP >= q_hp and pokemon.Defense >= q_def and pokemon.Sp_Defense >= q_spdef:
-            def_stat_total = (pokemon.HP + pokemon.Defense + pokemon.Sp_Defense)
+        if (
+            pokemon.HP >= q_hp
+            and pokemon.Defense >= q_def
+            and pokemon.Sp_Defense >= q_spdef
+        ):
+            def_stat_total = pokemon.HP + pokemon.Defense + pokemon.Sp_Defense
             def_dict[pokemon.Name] = def_stat_total
 
-    sorted_def_dict = sorted(def_dict.items(), key = lambda pokemon: pokemon[1], reverse = True)
+    sorted_def_dict = sorted(
+        def_dict.items(), key=lambda pokemon: pokemon[1], reverse=True
+    )
     if sorted_def_dict:
         highest = sorted_def_dict[0][1]
 
         for name, score in sorted_def_dict:
             if score == highest:
-                print(f"{name} has a total defensive score of {score} and is quite tanky!")
+                print(
+                    f"{name} has a total defensive score of {score} and is quite tanky!"
+                )
 
 
 # 8. What is the pokemon with the highest defense stat from each generation
@@ -227,27 +210,24 @@ def q7(pokemon_list):
 
 def q8(pokemon_list):
 
-
     highest_def_by_gen = {}
 
     for pokemon in pokemon_list:
-        
         if "Mega" in pokemon.Name:
             continue
 
         gen = pokemon.Gen
 
-        if gen not in highest_def_by_gen or pokemon.Defense > highest_def_by_gen[gen].Defense:
+        if (
+            gen not in highest_def_by_gen
+            or pokemon.Defense > highest_def_by_gen[gen].Defense
+        ):
             highest_def_by_gen[gen] = pokemon
 
     result = {}
 
     for gen, max_def in highest_def_by_gen.items():
-        result[gen] = {
-            "Name": max_def.Name,
-            "Defense": max_def.Defense
-        }
-
+        result[gen] = {"Name": max_def.Name, "Defense": max_def.Defense}
 
     for gen, pokemon in sorted(result.items()):
         print(f"Gen {gen} top def: {pokemon['Name']} at {pokemon['Defense']}")
@@ -259,25 +239,22 @@ def q8(pokemon_list):
 
 def q9(pokemon_list):
 
-
     stats = ["HP", "Attack", "Defense", "Sp_Attack", "Sp_Defense", "Speed"]
     means = {}
 
-
     for stat in stats:
-        total = 0 
+        total = 0
         for pokemon in pokemon_list:
             total += getattr(pokemon, stat)
         means[stat] = total / len(pokemon_list)
 
-
     tally_per_type = {}
-
 
     for stat in stats:
         stat_mean = means[stat]
-        min_dist = min(abs(getattr(pokemon, stat) - stat_mean) for pokemon in pokemon_list)        
-
+        min_dist = min(
+            abs(getattr(pokemon, stat) - stat_mean) for pokemon in pokemon_list
+        )
 
         for pokemon in pokemon_list:
             if abs(getattr(pokemon, stat) - stat_mean) == min_dist:
@@ -285,20 +262,17 @@ def q9(pokemon_list):
                     if p_type != "":
                         tally_per_type[p_type] = tally_per_type.get(p_type, 0) + 1
 
-
-    top_stat = max(tally_per_type, key = tally_per_type.get)
-
+    top_stat = max(tally_per_type, key=tally_per_type.get)
 
     print(f"The most average type is...\n{top_stat}")
 
-
     water_row = [
-        pokemon for pokemon in pokemon_list
-        if top_stat in (pokemon.Type1, pokemon.Type2) 
+        pokemon
+        for pokemon in pokemon_list
+        if top_stat in (pokemon.Type1, pokemon.Type2)
     ]
 
-
-    print(F"Averages for {top_stat} ({len(water_row)} pokemon):")
+    print(f"Averages for {top_stat} ({len(water_row)} pokemon):")
 
     for stat in stats:
         total = 0
@@ -310,18 +284,18 @@ def q9(pokemon_list):
 
 
 def main():
-    with open(FILE_PATH, "r", newline = "\n") as f:
+    with open(FILE_PATH, "r", newline="\n") as f:
         f_read = csv.reader(f)
 
         pokemon_list = []
 
         for row in csv.reader(f):
-            pokemon_list.append(Pokemon(*row)) 
+            pokemon_list.append(Pokemon(*row))
 
         questions = [q1, q2, q3, q4, q5, q6, q7, q8, q9]
 
-        for i, q in enumerate(questions, start = 1):
-            print(f"\n<------Question {i}------>")
+        for i, q in enumerate(questions, start=1):
+            print(f"<------Question {i}------>")
             q(pokemon_list)
             print(f"<------{i} noitseuQ------>\n")
 
